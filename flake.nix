@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     disko = {
       url = "github:nix-community/disko";
@@ -36,17 +36,26 @@
     {
       nixosConfigurations = {
         des-01 = nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs; hostName = "des-01"; };
+          specialArgs = {
+            inherit inputs;
+            hostName = "des-01";
+          };
           modules = [ ./hosts/des-01 ];
         };
 
         lap-01 = nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs; hostName = "lap-01"; };
+          specialArgs = {
+            inherit inputs;
+            hostName = "lap-01";
+          };
           modules = [ ./hosts/lap-01 ];
         };
 
         srv-01 = nixpkgs-stable.lib.nixosSystem {
-          specialArgs = { inherit inputs; hostName = "srv-01"; };
+          specialArgs = {
+            inherit inputs;
+            hostName = "srv-01";
+          };
           modules = [ ./hosts/srv-01 ];
         };
       };
