@@ -66,7 +66,7 @@
       k = "kubectl";
       kx = "kubectx";
 
-      z = "zeditor";
+      oo = "opencode";
       # Nix & NixOS
       nd = "nix develop -c $SHELL";
       ndu = "nix flake update && nix develop -c $SHELL";
