@@ -15,12 +15,7 @@
     globals.mapleader = " ";
 
     # Theme
-    colorschemes.monokai-pro = {
-      enable = true;
-      settings = {
-        filter = "classic";
-      };
-    };
+    colorschemes.gruvbox.enable = true;
 
     # Editor options
     opts = {
