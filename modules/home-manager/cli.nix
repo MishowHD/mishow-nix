@@ -1,7 +1,6 @@
 { ... }:
 
 {
-  programs.fastfetch.enable = true;
   programs.bat.enable = true;
   programs.eza.enable = true;
   programs.zoxide = {
@@ -45,7 +44,6 @@
 
     shellAliases = {
       c = "clear";
-      ff = "fastfetch";
       v = "$EDITOR";
       cat = "bat --style=plain";
 

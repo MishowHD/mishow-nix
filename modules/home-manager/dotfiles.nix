@@ -5,7 +5,6 @@ let
 in
 {
   xdg.configFile = {
-    "fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/.config/fastfetch";
     "niri".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/.config/niri";
     "alacritty".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/.config/alacritty";
     "dms".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/.config/dms";

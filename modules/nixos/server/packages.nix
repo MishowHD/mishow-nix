@@ -24,8 +24,5 @@
     bat
     curl
     git
-
-    # Fun utilities
-    fastfetch
   ];
 }
