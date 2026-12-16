@@ -71,7 +71,7 @@
     };
 
     initContent = ''
-      print -P "\n%F{4}it's %D{%A, %B %d} %F{3}Linux $(uname -r)%f\n"
+      print -P "\n%F{4}it's %D{%A, %B %d} %F{3}Linux $(uname -r)%f"
     '';
   };
 }
