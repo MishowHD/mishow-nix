@@ -5,16 +5,63 @@
   programs.eza.enable = true;
   programs.zoxide = {
     enable = true;
-    enableZshIntegration = true;
     options = [
       "--cmd cd"
     ];
   };
-  programs.starship.enable = true;
+  programs.oh-my-posh = {
+    enable = true;
+
+    settings = {
+      final_space = true;
+
+      transient_prompt = {
+        foreground = "green";
+        template = "<b>❯</b> ";
+      };
+
+      blocks = [
+        {
+          type = "prompt";
+          alignment = "left";
+          newline = true;
+          segments = [
+            {
+              type = "path";
+              foreground = "cyan";
+              template = "{{ .Path }}";
+              options = {
+                style = "folder";
+              };
+            }
+            {
+              type = "git";
+              foreground = "magenta";
+            }
+            {
+              type = "nix-shell";
+              foreground = "blue";
+            }
+          ];
+        }
+        {
+          type = "prompt";
+          alignment = "left";
+          newline = true;
+          segments = [
+            {
+              type = "text";
+              foreground = "green";
+              template = "<b>❯</b>";
+            }
+          ];
+        }
+      ];
+    };
+  };
 
   programs.fzf = {
     enable = true;
-    enableZshIntegration = true;
     defaultOptions = [
       "--style minimal"
       "--color 16"
@@ -31,16 +78,8 @@
 
   programs.zsh = {
     enable = true;
-    defaultKeymap = "emacs";
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
-
-    history = {
-      size = 10000;
-      share = true;
-      ignoreDups = true;
-      ignoreSpace = true;
-    };
 
     shellAliases = {
       c = "clear";
@@ -81,7 +120,7 @@
     };
 
     initContent = ''
-      print -P "\n%F{4}it's %D{%A, %B %d} %F{3}Linux $(uname -r)%f"
+      print -P "\n%F{4}it's %D{%A, %B %d} %F{3}Linux $(uname -r)%f\n"
     '';
   };
 }
