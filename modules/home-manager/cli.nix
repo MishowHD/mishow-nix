@@ -9,7 +9,10 @@
       "--cmd cd"
     ];
   };
-  programs.starship.enable = true;
+  programs.starship = {
+    enable = true;
+    settings.profiles.transient = "$character";
+  };
 
   programs.fzf = {
     enable = true;
@@ -72,6 +75,32 @@
 
     initContent = ''
       print -P "\n%F{4}it's %D{%A, %B %d} %F{3}Linux $(uname -r)%f"
+
+      # TEMP: zsh transient prompt backport, remove once released: https://github.com/starship/starship/pull/7935
+      autoload -Uz add-zle-hook-widget
+      starship_zle-line-finish() {
+        [[ $CONTEXT == start && -n $BUFFER ]] || return 0
+        local -a starship_args=(
+          --terminal-width="$COLUMNS" --keymap="''${KEYMAP:-}"
+          --status="''${STARSHIP_CMD_STATUS:-0}" --pipestatus="''${STARSHIP_PIPE_STATUS[*]:-}"
+          --cmd-duration="''${STARSHIP_DURATION:-0}" --jobs="''${STARSHIP_JOBS_COUNT:-0}"
+        )
+        local PROMPT='$(starship_transient_prompt_func "''${starship_args[@]}")' RPROMPT='''
+        zle .reset-prompt
+        zle -R
+      }
+      starship_transient_prompt_func() {
+        local transient
+        transient="$(starship prompt --profile transient "$@")"
+        print -rn -- "''${transient#$'\n'}"
+      }
+      enable_transience() {
+        add-zle-hook-widget line-finish starship_zle-line-finish
+      }
+      disable_transience() {
+        add-zle-hook-widget -d line-finish starship_zle-line-finish
+      }
+      enable_transience
     '';
   };
 }
