@@ -9,56 +9,7 @@
       "--cmd cd"
     ];
   };
-  programs.oh-my-posh = {
-    enable = true;
-
-    settings = {
-      final_space = true;
-
-      transient_prompt = {
-        foreground = "green";
-        template = "<b>❯</b> ";
-      };
-
-      blocks = [
-        {
-          type = "prompt";
-          alignment = "left";
-          newline = true;
-          segments = [
-            {
-              type = "path";
-              foreground = "cyan";
-              template = "{{ .Path }}";
-              options = {
-                style = "folder";
-              };
-            }
-            {
-              type = "git";
-              foreground = "magenta";
-            }
-            {
-              type = "nix-shell";
-              foreground = "blue";
-            }
-          ];
-        }
-        {
-          type = "prompt";
-          alignment = "left";
-          newline = true;
-          segments = [
-            {
-              type = "text";
-              foreground = "green";
-              template = "<b>❯</b>";
-            }
-          ];
-        }
-      ];
-    };
-  };
+  programs.starship.enable = true;
 
   programs.fzf = {
     enable = true;
