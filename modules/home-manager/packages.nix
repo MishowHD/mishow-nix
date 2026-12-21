@@ -41,7 +41,11 @@
     vlc
     nextcloud-client
     heroic
-    ghidra
+    (pkgs.ghidra.withExtensions (
+      p: with p; [
+        findcrypt
+      ]
+    ))
     telegram-desktop
     libreoffice-qt
 
