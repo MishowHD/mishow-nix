@@ -30,9 +30,5 @@
     interval = "monthly";
   };
 
-  services.smartd = {
-    notifications.wall.enable = true;
-  };
-
   system.stateVersion = "26.05";
 }
