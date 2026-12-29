@@ -18,6 +18,7 @@
     fish
     htop
     lm_sensors
+    smartmontools
     jq
     findutils
     rsync
