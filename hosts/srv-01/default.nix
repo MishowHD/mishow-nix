@@ -13,7 +13,10 @@
 
   boot.kernelPackages = pkgs.linuxPackages;
 
-  boot.supportedFilesystems = [ "btrfs" "zfs" ];
+  boot.supportedFilesystems = [
+    "btrfs"
+    "zfs"
+  ];
   boot.zfs.forceImportRoot = false;
   networking.hostId = "8425e349";
 
@@ -28,7 +31,6 @@
   };
 
   services.smartd = {
-    enable = true;
     notifications.wall.enable = true;
   };
 

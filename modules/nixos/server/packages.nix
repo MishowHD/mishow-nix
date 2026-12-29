@@ -4,7 +4,11 @@
   # Default shell for root
   programs.fish.enable = true;
 
-  programs.neovim = { enable = true; defaultEditor = true; vimAlias = true; };
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+    vimAlias = true;
+  };
 
   # Support for NFS file systems
   boot.supportedFilesystems = [ "nfs" ];
@@ -13,7 +17,6 @@
   environment.systemPackages = with pkgs; [
     fish
     htop
-    smartmontools
     lm_sensors
     jq
     findutils
