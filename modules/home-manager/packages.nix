@@ -17,6 +17,7 @@
     file
     gdb
     nixfmt
+    smartmontools
 
     # Dev & Ops Tools
     clang-tools
