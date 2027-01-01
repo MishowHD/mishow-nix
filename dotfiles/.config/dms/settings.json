@@ -413,7 +413,7 @@
       "trigger": "cb"
     }
   },
-  "configVersion": 52,
+  "configVersion": 55,
   "radiusStrength": 38,
   "dockConfigs": [
     {
@@ -433,6 +433,7 @@
       "spacing": 4,
       "itemSpacing": 4,
       "margin": 0,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
